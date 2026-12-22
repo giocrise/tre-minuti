@@ -1,0 +1,81 @@
+@font-face{font-family:"Instrument Sans";src:url(font/InstrumentSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--sfondo:#C8FF98;--segno:#400F18}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--sfondo);color:var(--segno);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 1.25rem/1.45 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.01em;font-synthesis:none}
+.colonna{position:relative;width:100%;max-width:480px;margin:0 auto;container-type:inline-size;overflow-x:clip}
+svg{display:block;fill:currentColor;overflow:visible}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.15em}
+:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* copertina: sfondo e segno sono invertiti, così l'ellisse ha già il colore della lettura */
+#copertina{position:relative;display:block;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--segno);color:var(--segno)}
+#copertina.attesa{visibility:hidden}
+.ellisse{position:absolute;inset:0;border-radius:50%;background:var(--sfondo)}
+.dentro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.25rem}
+.dentro svg{width:86%;height:auto}
+#copertina:focus-visible{outline:none}
+#copertina:focus-visible .invito{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+body.in-copertina{background:var(--segno)}
+#copertina.versa .ellisse{transform:scale(1.5);transition:transform .8s cubic-bezier(.6,0,.2,1)}
+#copertina.versa .dentro{opacity:0;transition:opacity .35s .25s}
+
+/* barra */
+#barra{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;min-height:calc(4rem + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;background:var(--segno);color:var(--sfondo)}
+#barra .marchio{width:auto;height:1.05rem}
+.tempo{display:flex;align-items:center;gap:.6rem}
+#timer{font-size:2rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tazza{width:2.75rem;height:1.6rem}
+.tazza .orlo{fill:none;stroke:currentColor;stroke-width:2}
+#barra.pronto{background:var(--sfondo);color:var(--segno)}
+#barra.pronto #timer{font-size:1.75rem}
+
+/* lettura */
+.apertura{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(66vh - 4rem);min-height:calc(66svh - 4rem);padding:2.5rem 20px 0}
+h1,h2{outline:none;font-size:inherit;font-weight:400}
+h1 svg,h2 svg{width:min(var(--larghezza),var(--max));height:auto}
+h1.ruotato{padding-block:1.75rem;margin-left:-22px}
+h1:focus-visible{outline:none}
+h1.ruotato.intero{margin-left:-7px}
+h1.ruotato svg{transform:rotate(-7.4deg)}
+.autore{margin-top:1.75rem}
+#lettura .testo{font-size:1.375rem;padding:3rem 20px 5rem;hyphens:manual;overflow-wrap:break-word}
+#lettura .testo p+p{margin-top:1.5em}
+#lettura .testo.prosa p{text-indent:1.25em}
+#lettura .testo p.pausa{height:1.45em}
+.verso{display:block;padding-left:1.5em;text-indent:-1.5em}
+.verso.rientro{padding-left:4em}
+/* chiusura: colori invertiti, dai crediti in giù */
+#crediti,nav{background:var(--segno);color:var(--sfondo)}
+#crediti{padding:3.5rem 20px 0}
+#lettura{margin-bottom:-1px}
+#crediti p{margin-top:1em}
+#crediti a{display:inline-block;padding:.65rem 0}
+#crediti .titolo{margin:0}
+#crediti .secondo{margin-top:2rem}
+nav{padding:3rem 0 calc(2rem + env(safe-area-inset-bottom))}
+/* due pulsanti: due fasce separate, nei colori della pagina */
+nav button{display:block;width:100%;min-height:6rem;padding:.75rem 20px 1rem;text-align:left;background:var(--sfondo);color:var(--segno);font-size:2.75rem;line-height:.9;letter-spacing:-.04em}
+nav button+button{margin-top:1rem}
+/* seconda fiaba nella stessa pagina */
+#seconda h2{padding:1.5rem 20px 0}
+
+/* si prosegue subito alla fine del testo */
+#continua{display:block;padding:0 20px 4rem;font-size:2.75rem;line-height:1;letter-spacing:-.04em;text-decoration:none}
+#continua u{text-decoration-thickness:3px;text-underline-offset:.12em}
+#continua span{display:block;margin-top:.9rem;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em}
+#avviso{padding:0 20px 3rem}
+/* indice delle parti */
+#crediti .parti{display:flex;flex-wrap:wrap;margin:0 0 0 -.9rem;list-style:none}
+#crediti .parti a,#crediti .parti span{display:flex;align-items:center;justify-content:center;min-width:3rem;min-height:3rem;padding:0}
+#crediti .parti span{background:var(--sfondo);color:var(--segno)}
+#crediti .indice{margin-top:2.5rem}
+#crediti .indice+.indice{margin-top:0}
+#crediti .qui{padding:.65rem 0}
+.seguito .apertura{min-height:0;padding-top:3.5rem}
+.saluto{margin-top:2rem;text-align:center;font-size:1rem}
+#errore{padding:30vh 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

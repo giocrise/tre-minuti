@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#400F18">
+<title>tre minuti</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='16' ry='10' fill='%23400F18'/%3E%3C/svg%3E">
+<link rel="preload" href="favole.json" as="fetch" crossorigin>
+<link rel="preload" href="titoli.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div class="colonna">
+<button id="copertina" class="attesa" type="button">
+<span class="ellisse"></span>
+<span class="dentro"><span class="nascosto">tre minuti.</span><svg viewBox="50 -658 2242 1468" aria-hidden="true"><path d="M757 -126C757 -23 828 9 894 9C911 9 928 7 944 3V-71C936 -68 920 -64 902 -64C873 -64 840 -75 840 -130V-437L957 -423V-500H840V-658H757V-500H652V-423L757 -437ZM992 0H1074V-224C1074 -414 1177 -431 1231 -427V-507C1149 -511 1088 -479 1065 -402L1055 -402L1073 -500H992ZM1457 9C1558 9 1647 -49 1672 -153H1586C1567 -97 1515 -61 1451 -62C1367 -63 1309 -125 1302 -224L1301 -227L1676 -230L1676 -271C1675 -415 1589 -506 1453 -507C1308 -508 1217 -406 1217 -243C1217 -110 1293 9 1457 9ZM1596 -290 1304 -297C1316 -384 1373 -438 1449 -438C1539 -438 1594 -381 1596 -290ZM50 800H136L135 549C135 456 157 367 256 367C327 367 365 427 365 494L364 800H451L450 544C450 454 470 367 572 367C651 367 678 436 678 483V800H764V491C764 381 708 293 585 293C509 293 455 341 432 405C408 333 349 293 278 293C211 293 159 331 132 389H124L140 300H50ZM807 800H894V300H807ZM802 244H899V143H802ZM952 800H1036V540C1036 454 1072 365 1170 365C1253 365 1288 419 1288 499V800H1373V485C1373 360 1296 293 1190 293C1109 293 1045 352 1033 401H1029L1043 300H952ZM1840 300H1756V560C1756 646 1719 740 1621 740C1539 740 1503 681 1503 601V300H1419V615C1419 740 1496 810 1601 810C1682 810 1746 748 1759 699H1763L1749 800H1840ZM1976 674C1976 777 2046 809 2112 809C2130 809 2147 807 2162 803V729C2154 732 2138 736 2121 736C2091 736 2058 725 2058 670V363L2176 377V300H2058V142H1976V300H1871V377L1976 363ZM2200 800H2287V300H2200ZM2195 244H2292V143H2195Z"/></svg><span class="invito">versa l’acqua, poi tocca qui</span></span>
+</button>
+<main id="lettura" hidden>
+<header id="barra">
+<span class="nascosto">tre minuti</span><svg class="marchio" viewBox="21 -658 3492 668" aria-hidden="true"><path d="M126 -126C126 -23 196 9 262 9C280 9 297 7 312 3V-71C304 -68 288 -64 271 -64C241 -64 208 -75 208 -130V-437L326 -423V-500H208V-658H126V-500H21V-423L126 -437ZM360 0H443V-224C443 -414 545 -431 600 -427V-507C517 -511 457 -479 433 -402L424 -402L442 -500H360ZM826 9C927 9 1016 -49 1040 -153H955C936 -97 884 -61 820 -62C736 -63 678 -125 670 -224L670 -227L1045 -230L1044 -271C1043 -415 957 -506 821 -507C677 -508 586 -406 586 -243C586 -110 662 9 826 9ZM964 -290 672 -297C684 -384 742 -438 818 -438C908 -438 963 -381 964 -290ZM1271 0H1357L1356 -251C1356 -344 1378 -433 1477 -433C1548 -433 1586 -373 1586 -306L1585 0H1672L1671 -256C1671 -346 1691 -433 1793 -433C1872 -433 1899 -364 1899 -317V0H1985V-309C1985 -419 1929 -507 1806 -507C1730 -507 1676 -459 1653 -395C1629 -467 1570 -507 1499 -507C1432 -507 1380 -469 1353 -411H1345L1361 -500H1271ZM2028 0H2115V-500H2028ZM2023 -556H2120V-657H2023ZM2173 0H2257V-260C2257 -346 2293 -435 2391 -435C2474 -435 2509 -381 2509 -301V0H2594V-315C2594 -440 2517 -507 2411 -507C2330 -507 2266 -448 2254 -399H2250L2264 -500H2173ZM3061 -500H2977V-240C2977 -154 2940 -60 2842 -60C2760 -60 2724 -119 2724 -199V-500H2640V-185C2640 -60 2717 10 2822 10C2903 10 2967 -52 2980 -101H2984L2970 0H3061ZM3197 -126C3197 -23 3267 9 3333 9C3351 9 3368 7 3383 3V-71C3375 -68 3359 -64 3342 -64C3312 -64 3279 -75 3279 -130V-437L3397 -423V-500H3279V-658H3197V-500H3092V-423L3197 -437ZM3421 0H3508V-500H3421ZM3416 -556H3513V-657H3416Z"/></svg>
+<span class="tempo">
+<svg class="tazza" viewBox="0 0 55 32" aria-hidden="true"><clipPath id="bordo"><ellipse cx="27.5" cy="16" rx="26" ry="14.5"/></clipPath><rect id="livello" x="0" y="32" width="55" height="32" clip-path="url(#bordo)"/><ellipse class="orlo" cx="27.5" cy="16" rx="26" ry="14.5"/></svg>
+<span id="timer" role="timer" aria-live="off">3:00</span>
+</span>
+</header>
+<article>
+<div class="apertura"><h1 id="titolo" tabindex="-1"></h1><p class="autore" id="autore"></p><p id="punto"></p></div>
+<div id="testo" class="testo"></div>
+<section id="seconda" hidden></section>
+<a id="continua" hidden></a><p id="avviso" role="alert" hidden>Questa parte non si è caricata. Controlla la connessione e riprova.</p>
+<footer id="crediti"></footer>
+</article>
+<nav aria-label="continua"><button id="altra" type="button">un’altra favola</button><button id="altro-te" type="button">un altro tè</button><p class="saluto">Buon Natale da Gio</p></nav>
+</main>
+<p id="errore" hidden>La favola non si è caricata. Controlla la connessione e <a href="./">riprova</a>.</p>
+<p id="annuncio" class="nascosto" role="status"></p>
+<noscript><style>#copertina{display:none}</style><p>Per leggere le favole serve JavaScript.</p></noscript>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
